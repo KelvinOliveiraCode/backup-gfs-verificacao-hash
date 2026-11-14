@@ -14,7 +14,7 @@ An educational lab, working and tested (26 tests).
 
 ## Features
 
-- **Backup** (`gfs.py`): `make_backup(source, backup_root, kind, at)` — copies the tree and records a `BackupInfo` (kind: daily/weekly/monthly, ISO 8601 timestamp).
+- **Backup** (`gfs.py`): `make_backup(source, backup_root, kind, at)`, copies the tree and records a `BackupInfo` (kind: daily/weekly/monthly, ISO 8601 timestamp).
 - **GFS rotation** (`rotate`): keeps the N most recent per class (`--daily-keep/--weekly-keep/--monthly-keep`) and returns a `RotateReport` with kept/removed items.
 - **Restore** (`restore(backup, destination)`).
 - **Verification** (`verify(backup, original)`): compares the **SHA-256 tree** (`sha256_tree`) before declaring integrity; a `VerifyResult` reports byte-by-byte equality.
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 backup-gfs-verificacao-hash/
 ├── pyproject.toml · BRIEF.md
 ├── src/backup_gfs/
@@ -78,7 +78,7 @@ PYTHONPATH=src python -m pytest tests/
 ## Technical decisions and trade-offs
 
 - **SHA-256 tree verification** (relative path + hash): catches any byte-level difference; the trade-off is re-reading the files on every check.
-- **GFS with per-class limits**: predictable, cheap retention; no deduplication or compression.
+- GFS with per-class limits: predictable, cheap retention; no deduplication or compression.
 - **Injectable timestamps** (`--at` ISO 8601): deterministic tests without sleeps.
 
 ## Known limitations and roadmap
@@ -92,4 +92,4 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
